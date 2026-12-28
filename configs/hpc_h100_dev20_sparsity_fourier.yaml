@@ -1,0 +1,14 @@
+extends: hpc_h100_diagnosis_gate_fourier.yaml
+
+experiment:
+  name: sparsecardiogs_dev20_temporal_sparsity_fourier_initialization
+  profile: frozen_dev20_temporal_sparsity_fourier_initialization
+
+governance:
+  role: development
+  split_manifest: ${SPARSITY_MANIFEST}
+  automatic_hyperparameter_selection: false
+
+runtime:
+  profile_is_paper_eligible: true
+  result_classification: frozen_dev20_fourier_initialization

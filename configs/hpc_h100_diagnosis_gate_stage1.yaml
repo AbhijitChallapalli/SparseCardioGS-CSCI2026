@@ -1,0 +1,25 @@
+extends: hpc_h100_patient001_node_fourier_spatial_mean_1e4_translation_aux_regdisp_motion_audit.yaml
+
+experiment:
+  name: sparsecardiogs_five_diagnosis_gate_stage1
+  profile: frozen_five_subject_development_gate_stage1
+
+governance:
+  role: development
+  split_manifest: splits/acdc_five_subject_gate.json
+  automatic_hyperparameter_selection: false
+
+loss:
+  registration_displacement:
+    enabled: false
+
+optimization:
+  checkpoint_interval: 500
+  stages:
+    canonical_ed_iterations: 2000
+    motion_iterations: 0
+    joint_iterations: 0
+
+runtime:
+  profile_is_paper_eligible: false
+  result_classification: frozen_five_subject_gate_stage1

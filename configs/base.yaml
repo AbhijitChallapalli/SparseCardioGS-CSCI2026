@@ -1,0 +1,109 @@
+experiment:
+  name: sparsecardiogs_v1
+  seed: 2026
+  task: sparse_phase_temporal_reconstruction
+  profile: scientific_base
+
+governance:
+  role: development
+  split_manifest: splits/acdc_dev20.json
+  automatic_hyperparameter_selection: true
+
+paths:
+  dataset_root: ${ACDC_ROOT}
+  cache_root: ${ACDC_CACHE_ROOT}
+  output_root: ${SPARSECARDIOGS_OUTPUT_ROOT}
+
+dataset:
+  raw_root: ${ACDC_ROOT}
+  cache_root: ${ACDC_CACHE_ROOT}
+  require_complete_cohort: true
+
+preprocessing:
+  target_spacing: [1.5, 1.5, 3.15]
+  target_shape: [128, 128, 32]
+  intensity_normalization: global_minmax
+  temporal_anchor: ED
+
+data:
+  dataset: ACDC
+  observed_phases: 6
+  always_include_ed: true
+  phase_protocol:
+    name: unseen_es_uniform_k6
+    unseen_es: true
+    seed: 2026
+  target_shape: [128, 128, 32]
+  development_subjects: 20
+  locked_evaluation_subjects: 80
+
+model:
+  canonical_phase: ED
+  coordinate_system: physical_mm
+  initial_gaussians: 8192
+  control_nodes: 1024
+  node_neighbors: 8
+  time_frequencies: 6
+  motion_mlp:
+    hidden_dimension: 128
+    hidden_layers: 4
+    activation: SiLU
+    output_dimension: 6
+    final_layer_initialization: zero
+  motion:
+    periodic: true
+    ed_anchored: true
+    dynamic_rotation: false
+    scale_mode: unconstrained
+    translation_mode: shared_mlp
+    node_embedding_dim: 8
+
+render:
+  backend: dyna3dgr_volumetric
+  mode: normalized
+  epsilon: 1.0e-8
+  beta: 1.0
+  support_sigma: 3.0
+  output_shape: [128, 128, 32]
+
+semantic_render:
+  epsilon: 1.0e-8
+  beta: 1.0
+  background_coverage_threshold: 0.5
+
+loss:
+  reconstruction:
+    l1_weight: 0.8
+    ssim_weight: 0.2
+    ssim_window_size: 11
+    roi_mask: cardiac
+  temporal_weight: 1.0e-2
+  spatial_weight: 1.0e-3
+  incompressibility_weight: 1.0e-2
+  scale_weight: 1.0e-4
+  temporal_step: 0.02
+  spatial_sigma_mm: 10.0
+  spatial:
+    reduction: weighted_sum
+    epsilon: 1.0e-8
+
+optimization:
+  optimizer: Adam
+  deterministic: true
+  checkpoint_interval: 500
+  stages:
+    canonical_ed_iterations: 2000
+    motion_iterations: 4000
+    joint_iterations: 8000
+    stage2_train_canonical: []
+  learning_rates:
+    gaussian_means: 1.0e-4
+    intensity: 5.0e-3
+    scale_rotation: 1.0e-4
+    control_nodes: 1.0e-4
+    motion_mlp: 1.0e-5
+
+runtime:
+  device: cuda
+  dtype: float32
+  profile_is_paper_eligible: true

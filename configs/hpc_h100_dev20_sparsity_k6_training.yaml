@@ -1,0 +1,11 @@
+extends: hpc_h100_dev20_sparsity_training_base.yaml
+
+experiment:
+  name: sparsecardiogs_dev20_temporal_sparsity_k6
+
+data:
+  observed_phases: 6
+  phase_protocol:
+    name: unseen_es_uniform_k6
+    unseen_es: true
+    seed: 2026

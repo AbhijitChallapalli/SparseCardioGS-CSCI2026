@@ -1,0 +1,18 @@
+extends: hpc_h100_diagnosis_gate_stage1.yaml
+
+experiment:
+  name: sparsecardiogs_dev20_temporal_sparsity_stage1
+  profile: frozen_dev20_temporal_sparsity_stage1
+
+governance:
+  role: development
+  split_manifest: ${SPARSITY_MANIFEST}
+  automatic_hyperparameter_selection: false
+
+dataset:
+  require_complete_cohort: false
+  subject_manifest: ${SPARSITY_MANIFEST}
+
+runtime:
+  profile_is_paper_eligible: true
+  result_classification: frozen_dev20_temporal_sparsity_stage1

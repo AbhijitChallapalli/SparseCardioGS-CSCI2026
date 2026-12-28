@@ -1,0 +1,20 @@
+extends: hpc_h100_patient001_full.yaml
+
+experiment:
+  name: sparsecardiogs_v1_h100_patient001_motion_audit
+  profile: hpc_h100_single_subject_motion_diagnostic
+
+governance:
+  role: development
+  automatic_hyperparameter_selection: false
+
+optimization:
+  checkpoint_interval: 100
+  stages:
+    canonical_ed_iterations: 200
+    motion_iterations: 800
+    joint_iterations: 800
+
+runtime:
+  profile_is_paper_eligible: false
+  result_classification: development_motion_diagnostic_only

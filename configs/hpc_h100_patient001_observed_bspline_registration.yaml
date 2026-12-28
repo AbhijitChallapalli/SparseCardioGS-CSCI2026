@@ -1,0 +1,24 @@
+extends: hpc_h100_patient001_node_fourier_spatial_1e4_translation_aux_motion_audit.yaml
+
+experiment:
+  name: sparsecardiogs_patient001_observed_bspline_registration
+  profile: hpc_h100_observed_registration_pseudo_correspondence
+
+registration:
+  artifact_output: ${SPARSECARDIOGS_OUTPUT_ROOT}/registration/patient001/observed_bspline_seed2026
+  source_phase: 0
+  target_phases: [5, 10, 15, 20, 25]
+  method: simpleitk_cubic_bspline
+  metric: correlation
+  bspline_order: 3
+  control_point_spacing_mm: 20.0
+  shrink_factors: [4, 2, 1]
+  smoothing_sigmas_mm: [2.0, 1.0, 0.0]
+  optimizer: LBFGSB
+  maximum_iterations: 100
+  interpolation: linear
+  coordinate_contract: processed_affine_physical_mm_v1
+  metric_mask: ed_cardiac_foreground
+  output_units: physical_mm
+  deterministic_threads: 1
+

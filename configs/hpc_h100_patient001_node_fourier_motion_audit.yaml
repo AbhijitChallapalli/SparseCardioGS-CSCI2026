@@ -1,0 +1,10 @@
+extends: hpc_h100_patient001_motion_audit.yaml
+
+experiment:
+  name: sparsecardiogs_v1_h100_patient001_node_fourier_motion_audit
+  profile: hpc_h100_single_subject_node_fourier_motion_diagnostic
+
+model:
+  motion:
+    translation_mode: node_fourier
+    scale_mode: volume_preserving

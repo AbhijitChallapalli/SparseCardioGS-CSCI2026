@@ -1,0 +1,4 @@
+extends: hpc_h100_patient001_node_fourier_motion_audit.yaml
+
+loss:
+  spatial_weight: 2.0e-4

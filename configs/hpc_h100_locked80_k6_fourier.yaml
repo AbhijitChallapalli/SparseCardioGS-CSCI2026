@@ -1,0 +1,13 @@
+extends: hpc_h100_dev20_sparsity_fourier.yaml
+
+experiment:
+  name: sparsecardiogs_locked80_k6_fourier_initialization
+  profile: frozen_locked80_k6_fourier_initialization
+
+governance:
+  role: locked_evaluation
+  split_manifest: splits/acdc_eval80.json
+  automatic_hyperparameter_selection: false
+
+runtime:
+  result_classification: locked80_k6_fourier_initialization

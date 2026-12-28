@@ -1,0 +1,18 @@
+extends: hpc_h100_patient001_observed_bspline_registration.yaml
+
+experiment:
+  name: sparsecardiogs_five_diagnosis_gate_observed_registration
+  profile: frozen_five_subject_development_gate_registration
+
+governance:
+  role: development
+  split_manifest: splits/acdc_five_subject_gate.json
+  automatic_hyperparameter_selection: false
+
+registration:
+  artifact_output: ${GATE_REGISTRATION_ARTIFACT}
+  target_phases: protocol_observed_non_ed
+
+runtime:
+  profile_is_paper_eligible: false
+  result_classification: frozen_observed_only_registration_pseudocorrespondence

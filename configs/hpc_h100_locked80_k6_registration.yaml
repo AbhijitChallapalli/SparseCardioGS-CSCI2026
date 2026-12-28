@@ -1,0 +1,16 @@
+extends: hpc_h100_dev20_sparsity_k6_registration.yaml
+
+experiment:
+  name: sparsecardiogs_locked80_k6_observed_registration
+  profile: frozen_locked80_k6_observed_registration
+
+governance:
+  role: locked_evaluation
+  split_manifest: splits/acdc_eval80.json
+  automatic_hyperparameter_selection: false
+
+dataset:
+  subject_manifest: splits/acdc_eval80.json
+
+runtime:
+  result_classification: locked80_k6_observed_registration

@@ -1,0 +1,32 @@
+extends: hpc_h100_patient001_node_fourier_spatial_mean_1e4_translation_aux_regdisp_fourier_init_motion_audit.yaml
+
+experiment:
+  name: sparsecardiogs_five_diagnosis_gate_frozen_full
+  profile: frozen_five_subject_development_gate
+
+governance:
+  role: development
+  split_manifest: splits/acdc_five_subject_gate.json
+  automatic_hyperparameter_selection: false
+
+loss:
+  registration_displacement:
+    artifact: ${GATE_REGISTRATION_ARTIFACT}
+
+model:
+  motion:
+    fourier_initialization:
+      mode: observed_registration_minimum_norm
+      artifact: ${GATE_FOURIER_INITIALIZATION}
+      stage1_source_run: ${GATE_STAGE1_SOURCE_RUN}
+
+optimization:
+  checkpoint_interval: 500
+  stages:
+    canonical_ed_iterations: 2000
+    motion_iterations: 4000
+    joint_iterations: 8000
+
+runtime:
+  profile_is_paper_eligible: false
+  result_classification: frozen_five_subject_development_gate

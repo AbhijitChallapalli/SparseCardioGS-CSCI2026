@@ -1,0 +1,29 @@
+extends: hpc_h100_diagnosis_gate_training.yaml
+
+experiment:
+  name: sparsecardiogs_dev20_temporal_sparsity
+  profile: frozen_dev20_temporal_sparsity_publication_experiment
+
+governance:
+  role: development
+  split_manifest: ${SPARSITY_MANIFEST}
+  automatic_hyperparameter_selection: false
+
+dataset:
+  require_complete_cohort: false
+  subject_manifest: ${SPARSITY_MANIFEST}
+
+loss:
+  registration_displacement:
+    artifact: ${SPARSITY_REGISTRATION_ARTIFACT}
+
+model:
+  motion:
+    fourier_initialization:
+      mode: observed_registration_minimum_norm
+      artifact: ${SPARSITY_FOURIER_INITIALIZATION}
+      stage1_source_run: ${SPARSITY_STAGE1_SOURCE_RUN}
+
+runtime:
+  profile_is_paper_eligible: true
+  result_classification: frozen_dev20_temporal_sparsity

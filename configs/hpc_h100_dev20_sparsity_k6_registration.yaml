@@ -1,0 +1,8 @@
+extends: hpc_h100_dev20_sparsity_registration_base.yaml
+
+data:
+  observed_phases: 6
+  phase_protocol:
+    name: unseen_es_uniform_k6
+    unseen_es: true
+    seed: 2026

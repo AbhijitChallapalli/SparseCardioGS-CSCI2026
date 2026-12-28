@@ -1,0 +1,19 @@
+extends: hpc_h100_dev20_sparsity_k6_training.yaml
+
+experiment:
+  name: sparsecardiogs_locked80_k6_final
+  profile: frozen_locked80_k6_final_evaluation
+
+governance:
+  role: locked_evaluation
+  split_manifest: splits/acdc_eval80.json
+  automatic_hyperparameter_selection: false
+
+dataset:
+  subject_manifest: splits/acdc_eval80.json
+
+paths:
+  output_root: ${SPARSECARDIOGS_OUTPUT_ROOT}/locked80/k6_frozen_seed2026_v1
+
+runtime:
+  result_classification: locked80_final_evaluation

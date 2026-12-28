@@ -1,0 +1,19 @@
+extends: hpc_h100_patient001_node_fourier_spatial_1e4_translation_aux_motion_audit.yaml
+
+experiment:
+  name: sparsecardiogs_v1_h100_patient001_node_fourier_spatial_1e4_translation_aux_regdisp
+  profile: hpc_h100_single_subject_registration_displacement_diagnostic
+
+loss:
+  registration_displacement:
+    enabled: true
+    mode: observed_registration_smooth_l1
+    weight: 0.01
+    beta_mm: 1.0
+    artifact: ${SPARSECARDIOGS_OUTPUT_ROOT}/registration/patient001/observed_bspline_seed2026
+    gradient_scope: motion_only
+    exclude_ed: true
+    target_space: physical_mm
+    target_parameterization: control_nodes
+    detach_sampling_coordinates: true
+

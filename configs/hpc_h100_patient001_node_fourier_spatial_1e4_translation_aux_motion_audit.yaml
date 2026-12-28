@@ -1,0 +1,12 @@
+extends: hpc_h100_patient001_node_fourier_spatial_1e4_motion_audit.yaml
+
+experiment:
+  name: sparsecardiogs_v1_h100_patient001_node_fourier_spatial_1e4_translation_aux
+  profile: hpc_h100_single_subject_translation_only_auxiliary_diagnostic
+
+loss:
+  reconstruction:
+    translation_only_auxiliary:
+      enabled: true
+      weight: 0.5
+      gradient_scope: motion_only

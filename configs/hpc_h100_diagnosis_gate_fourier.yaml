@@ -1,0 +1,23 @@
+experiment:
+  name: sparsecardiogs_five_diagnosis_gate_fourier_minimum_norm
+  seed: 2026
+  profile: frozen_five_subject_development_gate_fourier_initialization
+
+governance:
+  role: development
+  split_manifest: splits/acdc_five_subject_gate.json
+  automatic_hyperparameter_selection: false
+
+runtime:
+  profile_is_paper_eligible: false
+  result_classification: development_fourier_initialization_diagnostic
+
+fourier_initialization_diagnostic:
+  harmonics: 6
+  fit_method: moore_penrose_minimum_norm
+  pseudoinverse_rcond: 1.0e-12
+  dense_time_samples: 121
+  overshoot_epsilon_mm: 1.0e-8
+  control_node_checkpoint_scope: end_stage1
+  observed_phases: protocol_observed_non_ed
+  source_phase: 0

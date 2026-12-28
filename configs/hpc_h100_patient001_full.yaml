@@ -1,0 +1,18 @@
+extends: hpc_h100.yaml
+
+experiment:
+  name: sparsecardiogs_v1_h100_patient001_full
+  profile: hpc_h100_single_subject_development
+
+governance:
+  role: development
+  automatic_hyperparameter_selection: false
+
+paths:
+  output_root: ${SPARSECARDIOGS_OUTPUT_ROOT}/hpc_h100_single_subject
+
+runtime:
+  device: cuda
+  dtype: float32
+  profile_is_paper_eligible: false
+  accelerator: H100

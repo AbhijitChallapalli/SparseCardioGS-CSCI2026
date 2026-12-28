@@ -1,0 +1,22 @@
+extends: hpc_h100_diagnosis_gate_registration.yaml
+
+experiment:
+  name: sparsecardiogs_dev20_temporal_sparsity_registration
+  profile: frozen_dev20_temporal_sparsity_registration
+
+governance:
+  role: development
+  split_manifest: ${SPARSITY_MANIFEST}
+  automatic_hyperparameter_selection: false
+
+dataset:
+  require_complete_cohort: false
+  subject_manifest: ${SPARSITY_MANIFEST}
+
+registration:
+  artifact_output: ${SPARSITY_REGISTRATION_ARTIFACT}
+  target_phases: protocol_observed_non_ed
+
+runtime:
+  profile_is_paper_eligible: true
+  result_classification: frozen_dev20_observed_only_registration

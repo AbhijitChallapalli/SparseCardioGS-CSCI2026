@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sparsecardiogs"
+version = "0.1.0"
+description = "Sparse-phase 4D cardiac cine MRI reconstruction research code"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary research code" }
+authors = [{ name = "SparseCardioGS contributors" }]
+dependencies = [
+  "matplotlib>=3.8,<4",
+  "nibabel>=5.2,<6",
+  "numpy>=1.24,<3",
+  "PyYAML>=6.0,<7",
+  "scipy>=1.10,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.6,<1",
+  "torch>=2.4",
+  "ninja>=1.11",
+]
+hpc = [
+  "numpy>=1.26,<3",
+  "ninja>=1.11",
+  "SimpleITK>=2.3,<3",
+  "torch>=2.4",
+]
+
+[project.scripts]
+sparsecardiogs-env = "sparsecardiogs.environment:main"
+
+[tool.setuptools.packages.find]
+include = ["sparsecardiogs*"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+markers = [
+  "cuda: requires a CUDA runtime and the explicitly-built SparseCardioGS extension",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = [
+  "Proposed_idea.md",
+  "SparseCardioGS_Detailed_Methodology_and_Implementation_Roadmap.html",
+  "third_party",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

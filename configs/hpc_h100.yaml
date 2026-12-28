@@ -1,0 +1,13 @@
+extends: base.yaml
+
+experiment:
+  name: sparsecardiogs_v1_h100
+  profile: hpc_h100_scientific
+
+paths:
+  output_root: ${SPARSECARDIOGS_OUTPUT_ROOT}/hpc_h100
+
+runtime:
+  device: cuda
+  profile_is_paper_eligible: true
+  accelerator: H100

@@ -1,0 +1,12 @@
+extends: hpc_h100_patient001_node_fourier_spatial_mean_1e4_translation_aux_regdisp_motion_audit.yaml
+
+experiment:
+  name: sparsecardiogs_v1_h100_patient001_spatial_mean_regdisp_fourier_init
+  profile: hpc_h100_single_subject_observed_registration_fourier_initialization
+
+model:
+  motion:
+    fourier_initialization:
+      mode: observed_registration_minimum_norm
+      artifact: ${FOURIER_INIT_DIAGNOSTIC}
+      stage1_source_run: ${SCGS_TRANSLATION_AUX_SHORT}
